@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS wallets (
+    id UUID PRIMARY KEY,
+    balance BIGINT NOT NULL DEFAULT 0
+);
+
+
+INSERT INTO wallets (id, balance) 
+VALUES ('550e8400-e29b-41d4-a716-446655440000', 5000)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO wallets (id, balance) 
+VALUES ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 0)
+ON CONFLICT (id) DO NOTHING;
